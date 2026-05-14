@@ -67,15 +67,32 @@ All Python dependencies are listed in [`requirements.txt`](requirements.txt): La
 
 ## Getting Started
 
-Clone the repository:
+### ⭐ Step 1 — Clone the repository (always start here)
+
+**This is the first and most important step.** Cloning is how you get the
+**latest** version of the lab code — never work from an old or hand-copied folder.
 
 ```bash
 git clone https://github.com/cloudanum/LT-1376-agents.git
 cd LT-1376-agents
+```
+
+> **Already have the repo?** Don't re-clone — pull the latest changes instead:
+> ```bash
+> git pull
+> ```
+
+### Step 2 — Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-Then run the labs with either VSCode or Jupyter Lab.
+(Ideally inside a virtual environment — see [`docs/Labs-setup.md`](docs/Labs-setup.md) for the full walkthrough.)
+
+### Step 3 — Run the labs
+
+Use either **VSCode** or **Jupyter Lab** — see the two options below.
 
 ### Option A — VSCode
 
