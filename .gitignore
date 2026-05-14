@@ -1,0 +1,25 @@
+# --- Secrets: never commit these ---
+.env
+*.env
+!example.env
+jupyterhub_cookie_secret
+
+# --- JupyterHub / Jupyter runtime state ---
+jupyterhub.sqlite
+jupyterhub-proxy.pid
+.jupyter-lab.log
+.jupyter-lab.lock
+.ipynb_checkpoints/
+.virtual_documents/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# --- Lab-generated artifacts ---
+chroma_db*/
+system_prompt_v*.json
+
+# --- OS / editor ---
+.DS_Store

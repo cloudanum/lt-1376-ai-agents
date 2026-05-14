@@ -1,0 +1,13 @@
+{
+  "python.defaultInterpreterPath": "/home/student/anaconda3/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "jupyter.notebookFileRoot": "${fileDirname}",
+  "files.exclude": {
+    "**/.ipynb_checkpoints": true,
+    "**/.virtual_documents": true,
+    "**/__pycache__": true,
+    "jupyterhub.sqlite": true,
+    "jupyterhub_cookie_secret": true,
+    "jupyterhub-proxy.pid": true
+  }
+}
