@@ -7,7 +7,7 @@ Hands-on lab code for **Course 1376: Designing and Deploying AI Agents**. Seven 
 ![LangChain](https://img.shields.io/badge/LangChain-0.3-green)
 ![LangGraph](https://img.shields.io/badge/LangGraph-0.6-green)
 
-> **Full reference:** a comprehensive companion document — `Lab Details for 1376` (scope, step-by-step instructions, success criteria, real-world applications, and quizzes with answer keys for every lab) — is maintained alongside this course. This README is the GitHub-optimized summary.
+> **Full reference:** a comprehensive companion document — [`docs/Lab-Details-for-1376.md`](docs/Lab-Details-for-1376.md) ([PDF](docs/Lab-Details-for-1376.pdf)) — contains scope, detailed step-by-step instructions, success criteria, real-world applications, and quizzes with answer keys for every lab. This README is the GitHub-optimized summary.
 
 ---
 
