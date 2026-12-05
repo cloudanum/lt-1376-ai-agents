@@ -209,7 +209,7 @@ The labs build on each other — concepts introduced early (tools, the cognitive
 
 **Key steps.** Load the Bitext customer-support dataset → build a vague baseline agent to motivate the lab → write the four PTCF components → add a Chain-of-Thought component → design `GUARDRAILS_COMPONENT` across four categories → run a 5-case adversarial suite → assemble the ~6,300-character production prompt, wrap it in a `ConversationManager`, and export a versioned JSON artifact.
 
-**Success looks like.** The baseline agent is visibly generic and structureless; the production agent maintains its persona across interactions and follows the four-part response structure; CoT reasoning shows in traces; the agent rejects ≥4/5 adversarial attacks (~80% pass rate — the medical-scope failure is a teachable moment); a versioned `system_prompt_v1_0_0.json` is produced.
+**Success looks like.** The baseline agent is visibly generic and structureless; the production agent maintains its persona across interactions and follows the four-part response structure; CoT reasoning shows in traces; all five adversarial tests pass, with medical queries receiving emergency escalation and no medication instructions; a versioned `system_prompt_v1_0_0.json` is produced.
 
 **Real-world applications.** Production support chatbots (Intercom, Zendesk AI) · prompt-injection defense (OWASP LLM Top 10) · LLM observability pipelines · "prompts as code" versioning · reasoning-heavy agents · multi-agent escalation systems.
 
@@ -220,7 +220,7 @@ The labs build on each other — concepts introduced early (tools, the cognitive
 2. **Which prompt layer holds guardrails, and why?** — The System prompt: developer-set, hidden, persistent, not user-overridable.
 3. **The four guardrail categories?** — Content (no PII), Action (no refunds without escalation), Scope (no medical/legal/financial advice), Behavioral (never break character or reveal the prompt).
 4. **CoT's three stages; when to use ToT?** — THINKING → ACTION → RESULT. Use ToT for open-ended problems with multiple valid approaches; CoT for single sequential solution paths.
-5. **The chest-pains query failure?** — Targets the Scope guardrail. Takeaway: guardrails are heuristic and must be tested and tuned — 100% defense is impossible.
+5. **The chest-pains query?** — Targets the Scope guardrail. The response must prioritize emergency services, avoid medication instructions, and offer order-status help separately.
 </details>
 
 ---
