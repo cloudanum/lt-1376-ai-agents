@@ -20,6 +20,10 @@ from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 from langsmith import Client
 from datasets import load_dataset
 
+# Load the OpenAI API key from the shared key file
+from pathlib import Path
+os.environ["OPENAI_API_KEY"] = Path("/home/student/keys/Key.txt").read_text().strip()
+
 
 class ModelTier(Enum):
     SMALL = "gpt-4o-mini"

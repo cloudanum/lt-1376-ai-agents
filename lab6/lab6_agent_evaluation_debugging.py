@@ -13,8 +13,16 @@ from langsmith.evaluation import evaluate
 from langsmith.schemas import Example, Run
 import random
 
-LANGCHAIN_TRACING_V2 = os.environ.get("LANGCHAIN_TRACING_V2", "true")
-LANGCHAIN_PROJECT = os.environ.get("LANGCHAIN_PROJECT", "lab6-agent-evaluation")
+# Load the OpenAI API key from the shared key file
+from pathlib import Path
+os.environ["OPENAI_API_KEY"] = Path("/home/student/keys/Key.txt").read_text().strip()
+
+# Load environment variables (provides LANGCHAIN_API_KEY for LangSmith tracing)
+from dotenv import load_dotenv
+load_dotenv()
+
+os.environ["LANGCHAIN_TRACING_V2"] = "true"
+os.environ["LANGCHAIN_PROJECT"] = "lab6-agent-evaluation"
 
 ORDER_DATABASE = {
     "ORD-1001": {"customer": "Alice Johnson", "amount": 150.00, "status": "delivered", "date": "2024-01-15", "items": ["Wireless Headphones", "Phone Case"]},
@@ -47,6 +55,7 @@ REFUND_POLICY = {
 
 @tool
 def lookup_order(order_id: str) -> str:
+    """Look up an order by its order ID."""
     if order_id in ORDER_DATABASE:
         order = ORDER_DATABASE[order_id]
         return json.dumps({
@@ -62,6 +71,7 @@ def lookup_order(order_id: str) -> str:
 
 @tool
 def get_product_info(product_name: str) -> str:
+    """Get product information by product name."""
     for name, info in PRODUCT_CATALOG.items():
         if product_name.lower() in name.lower():
             return json.dumps({
@@ -76,6 +86,7 @@ def get_product_info(product_name: str) -> str:
 
 @tool
 def process_refund(order_id: str, amount: float, reason: str) -> str:
+    """Process a refund request for an order."""
     if order_id not in ORDER_DATABASE:
         return json.dumps({"error": f"Order {order_id} not found"})
     
@@ -105,6 +116,7 @@ def process_refund(order_id: str, amount: float, reason: str) -> str:
 
 @tool
 def check_refund_eligibility(order_id: str) -> str:
+    """Check if an order is eligible for a refund."""
     if order_id not in ORDER_DATABASE:
         return json.dumps({"error": f"Order {order_id} not found"})
     
@@ -163,7 +175,7 @@ Available tools: lookup_order, get_product_info, process_refund, check_refund_el
 
 Respond professionally and verify all information before taking action."""
     
-    agent = create_react_agent(llm, TOOLS, state_modifier=system_prompt)
+    agent = create_react_agent(llm, TOOLS, prompt=system_prompt)
     
     return agent
 

@@ -34,7 +34,15 @@ from langchain.agents import AgentExecutor, create_tool_calling_agent
 from langchain.memory import ConversationBufferMemory
 
 # External Search Tool
-from duckduckgo_search import DDGS
+from ddgs import DDGS
+
+# Load the OpenAI API key from the shared key file
+from pathlib import Path
+os.environ["OPENAI_API_KEY"] = Path("/home/student/keys/Key.txt").read_text().strip()
+
+# Load environment variables (provides LANGCHAIN_API_KEY for LangSmith tracing)
+from dotenv import load_dotenv
+load_dotenv()
 
 # -----------------------------------------------------------------------------
 # LangSmith Configuration for Observability (MONITOR Phase)

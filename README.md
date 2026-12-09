@@ -114,14 +114,15 @@ This launches a local Jupyter Lab on port 8888 (rooted at the repo, no login pro
 
 ### API Keys
 
-Copy the template and fill in your keys:
+Every lab loads the **OpenAI API key directly from `/home/student/keys/Key.txt`** (note the capital `K`) — a plain-text file containing just the key.
+
+The **LangSmith API key** (optional but recommended) comes from `.env`. Copy the template and fill it in:
 
 ```bash
 cp example.env .env
 ```
 
 ```ini
-OPENAI_API_KEY = sk-...
 LANGCHAIN_API_KEY = ls-...
 ```
 
@@ -353,7 +354,7 @@ The labs build on each other — concepts introduced early (tools, the cognitive
 | Symptom | Fix |
 |---------|-----|
 | `Could not open requirements file: '../requirements.txt'` | Open the notebook from inside its `labN/` folder, or ensure VSCode's `jupyter.notebookFileRoot` is `${fileDirname}` (already set in `.vscode/settings.json`). |
-| `Missing API key` / auth errors | Confirm `.env` exists (copy from `example.env`) and contains a valid `OPENAI_API_KEY`. |
+| `Missing API key` / auth errors | Confirm `/home/student/keys/Key.txt` exists and contains a valid OpenAI key; `.env` (copy from `example.env`) supplies `LANGCHAIN_API_KEY`. |
 | Wrong kernel in VSCode | *Select Kernel* → *Python Environments* → choose the env with the dependencies installed. |
 | A package is missing | Re-run `pip install -r requirements.txt`. |
 | No traces in LangSmith | `LANGCHAIN_API_KEY` is optional — labs still run without it, but tracing is disabled. |

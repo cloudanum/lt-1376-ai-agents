@@ -30,9 +30,12 @@ import os
 from typing import List, Dict, Any, Optional
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
-# This should contain OPENAI_API_KEY and LANGCHAIN_API_KEY
+# Load environment variables from .env file (provides LANGCHAIN_API_KEY)
 load_dotenv()
+
+# Load the OpenAI API key from the shared key file
+from pathlib import Path
+os.environ["OPENAI_API_KEY"] = Path("/home/student/keys/Key.txt").read_text().strip()
 
 # Import LangChain components for building the agent
 from langchain_openai import ChatOpenAI

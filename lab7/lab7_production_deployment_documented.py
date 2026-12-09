@@ -51,6 +51,17 @@ from langsmith import Client
 # Hugging Face datasets for test data
 from datasets import load_dataset
 
+# Load the OpenAI API key from the shared key file
+from pathlib import Path
+os.environ["OPENAI_API_KEY"] = Path("/home/student/keys/Key.txt").read_text().strip()
+
+# Load environment variables (provides LANGCHAIN_API_KEY for LangSmith tracing)
+from dotenv import load_dotenv
+load_dotenv()
+
+os.environ["LANGCHAIN_TRACING_V2"] = "true"
+os.environ["LANGCHAIN_PROJECT"] = "lab7-production-deployment"
+
 # Configure logging for production visibility
 logging.basicConfig(
     level=logging.INFO,
@@ -2061,9 +2072,11 @@ def demonstrate_rollback() -> None:
     dm.deploy("v2.0.0-buggy", traffic_pct=10.0)
     
     print(f"\n[Simulating traffic with buggy v2.0.0]")
-    
+
     # Simulate requests with high error rate on v2
-    for i in range(20):
+    # 100 iterations ensures ~10 requests reach v2 at 10% traffic,
+    # which meets the min_requests_for_decision threshold.
+    for i in range(100):
         version = dm.route_request()
         if version == "v2.0.0-buggy":
             # Buggy version has 30% success rate
